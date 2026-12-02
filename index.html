@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chakradhar S Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal portfolio, confident and exact like the work itself
+   IDEA a live data pipeline: each career stop is a storage tank events flow through
+   PICTURE a 3D pipeline you can turn, raw events to decisions, stations sized by time in role
+   COLOUR white or near-black ground, black ink, vermilion #ff4a1c for data in motion and the selected stop
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT name and summary across the top, pipeline full width beneath, results band, roles, tools, contact; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5e5753,#ab9f98);--line:light-dark(#e7e1dd,#2e2622);--panel:light-dark(#f7f4f2,#1b1512);--red:#ff4a1c;--onred:#170b07}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+header{padding-bottom:12px}
+h1{font-size:clamp(64px,10vw,124px);line-height:.9}
+.role{font-size:20px;margin:14px 0 0;font-weight:600}
+.role b{color:var(--red)}
+.sum{margin:0 0 16px;max-width:60ch;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font:600 15px/1.2 "Instrument Sans",sans-serif;background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--red);border-color:var(--red);color:var(--onred)}
+.btn:focus-visible,.stn:focus-visible,.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.stage{position:relative;height:clamp(380px,60vh,600px);margin-top:8px;border-block:1px solid var(--line);background:linear-gradient(var(--bg),var(--panel))}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;font:600 14px/1.2 "Instrument Sans",sans-serif;padding:6px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.tag small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tag.on{background:var(--red);border-color:var(--red);color:var(--onred)}
+.tag.on small{color:var(--onred)}
+.tag.end{background:transparent;border:0;color:var(--mute);font-weight:400}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:12px auto 0;max-width:1240px;color:var(--mute);font-size:14px}
+.stns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1240px;margin:14px auto 0}
+.stn{min-height:44px;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.3 "Instrument Sans",sans-serif;cursor:pointer}
+.stn b{display:block;font:800 22px/1.05 "Sofia Sans Condensed",sans-serif}
+.stn span{color:var(--mute);font-size:14px}
+.stn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stn[aria-pressed=true] span{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.results{background:var(--red);color:var(--onred);margin-top:clamp(28px,4vw,56px)}
+.results h2{font-size:clamp(32px,4vw,48px);margin-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.kpi{border-top:3px solid var(--onred);padding-top:12px}
+.kpi .big{font-size:clamp(40px,5vw,64px);white-space:nowrap}
+.kpi p{margin:6px 0 0;font-size:15px}
+.sec h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.sec .lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:24px 16px;border-top:1px solid var(--line);border-radius:4px;transition:background .3s}
+.job.on{background:var(--panel)}
+.job h3{font-size:34px}
+.job .meta{color:var(--mute);margin:6px 0 14px}
+.job .meta strong{color:var(--ink);display:block;font-weight:600}
+.job ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.job li::marker{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:900px}
+.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transform-style:preserve-3d;transition:transform .2s ease-out}
+.card h3{font-size:24px;margin-bottom:12px;transform:translateZ(30px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;transform:translateZ(18px)}
+.chip{padding:5px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+footer h2{font-size:clamp(36px,5vw,60px)}
+footer p{margin:10px 0 0;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+footer .btn{border-color:var(--bg);color:var(--bg)}
+footer .btn:hover{background:var(--bg);color:var(--ink)}
+footer .btn.solid{color:var(--onred);border-color:var(--red)}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}.stns{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:400px}.tag{font-size:13px;padding:4px 7px}.tag small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Chakradhar S</h1>
+      <p class="role">Data Engineer, <b>3 years</b> across e-commerce, payments and consulting</p>
+    </div>
+    <div>
+      <p class="sum">I design and run batch and streaming data platforms with Kafka, Spark, Airflow, dbt, Snowflake, AWS and Azure Databricks: payment-event processing, transaction data models, incremental loads and cloud migrations. Clients trust me to validate production data, make pipelines reliable and cheaper, and explain delivery risks plainly.</p>
+      <div class="links">
+        <a class="btn solid" href="mailto:chakradhars2002@gmail.com">chakradhars2002@gmail.com</a>
+        <a class="btn" href="https://linkedin.com/in/sunkarachakradhar">LinkedIn: sunkarachakradhar</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section aria-label="Career pipeline in 3D">
+  <div class="stage" id="stage"><canvas id="cv" aria-label="3D pipeline: raw events flow through Flipkart, PayPal, University of Northampton and Deloitte to decisions"></canvas></div>
+  <div class="band" style="padding-block:0">
+    <div class="under"><span>Drag to turn the pipeline. Click a station to light it up.</span><span>Each disc is about four months in the role.</span></div>
+    <div class="stns" id="stns"></div>
+  </div>
+</section>
+
+<section class="band results">
+  <div class="wrap">
+    <h2>What the work changed</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="big">$800 → $550</div><p>Weekly Snowflake compute at PayPal after incremental MERGE loads and clustering keys</p></div>
+      <div class="kpi"><div class="big">30%</div><p>Less provisioning time from reusable Terraform modules at Deloitte</p></div>
+      <div class="kpi"><div class="big">Zero</div><p>Data lost moving a UK retail bank's Oracle ETL to Azure Databricks</p></div>
+      <div class="kpi"><div class="big">4–5 h</div><p>Manual work saved every week with Python scripts at Flipkart</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="experience">
+  <div class="wrap">
+    <h2>From analyst SQL to streaming platforms</h2>
+    <p class="lead">Every stop on the pipeline above, in full. Use “Show on pipeline” to see where it sits.</p>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band sec" style="padding-top:0">
+  <div class="wrap">
+    <h2>Tools across the whole stack</h2>
+    <p class="lead">From ingestion and streaming through modelling and testing to infrastructure as code.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Building a data platform?</h2>
+      <p>Email chakradhars2002@gmail.com or find me on LinkedIn at linkedin.com/in/sunkarachakradhar.</p>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="mailto:chakradhars2002@gmail.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/sunkarachakradhar">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<span class="probe"><i id="pInk" style="color:var(--ink)"></i><i id="pLine" style="color:var(--line)"></i><i id="pMute" style="color:var(--mute)"></i></span>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const JOBS=[
+ {co:'Flipkart',role:'Associate Data Analyst',when:'Aug 2022 – Jul 2023',months:11,shape:'disc',pts:[
+  'Wrote SQL daily against Flipkart’s Hive-on-Hadoop warehouse for the category and supply-chain teams: seller performance, category return rates and weekly business-review datasets. Used partitioned tables and ORC/Parquet to cut unnecessary cluster scans.',
+  'Built and maintained 3 Metabase dashboards for supply-chain operations tracking warehouse stock-out rates and regional delivery turnaround; fixed them when upstream schemas changed.',
+  'Wrote Python scripts to standardise seller addresses, deduplicate product listings and produce formatted Excel exports, saving the team about 4–5 hours of manual work a week.',
+  'Cleaned clickstream data and wrote step-by-step conversion SQL for checkout-funnel analysis, finding a payment method that drove drop-offs in Tier-2 cities; shared with the product team.',
+  'Supported the Hive-to-Spark migration with HiveQL and Spark SQL validation queries confirming legacy and migrated outputs matched, reducing migration risk.']},
+ {co:'PayPal',role:'Data Engineer',when:'Aug 2023 – Jan 2025',months:17,shape:'disc',pts:[
+  'Built Kafka payment-event pipelines on Amazon MSK into S3 and Snowflake, resolving lag and schema failures at peak volume.',
+  'Owned 8 Airflow workflows for settlement reconciliation, merchant-onboarding funnel metrics and chargeback tracking, and maintained 15+ inherited DAGs; diagnosed timeouts and dependency failures in high-volume windows so critical reporting landed on time.',
+  'Added a third-party device-fingerprinting stream to the fraud team’s Kafka-to-Snowflake flow, with a Python consumer that normalised timestamps across time zones; built, tested and backfilled in about 3 weeks.',
+  'Consumed a Debezium CDC feed from core Aurora MySQL databases, handling out-of-order and duplicate records downstream to keep analytics consistent.',
+  'Replaced 3 full-table scans with incremental MERGE loads and added clustering keys to 2 high-volume Snowflake tables, cutting weekly compute from about $800 to $550.',
+  'Added Great Expectations checks to 5 critical outputs, triaged 2–3 production alerts a week (timeouts, schema mismatches) and documented fixes in the team wiki.']},
+ {co:'Northampton',role:'MSc Business Analytics',when:'Jan 2025 – Jan 2026',months:12,shape:'book',full:'University of Northampton',pts:[
+  'MSc, Business Analytics.',
+  'AWS Certified Solutions Architect – Associate.',
+  'Oracle Cloud Infrastructure 2024 Generative AI Certified Professional.',
+  'dbt Fundamentals, dbt Labs (Jan 2025).']},
+ {co:'Deloitte',role:'Data Analytics Consultant',when:'Jan 2026 – present',months:11,shape:'disc',pts:[
+  'Migrated batch ETL from on-premises Oracle to Azure Databricks for a UK retail bank, rewriting four stored procedures in PySpark and validating outputs with zero data loss.',
+  'Designed about 10 dbt staging and intermediate models in Snowflake consolidating customer and transaction data from 3 source systems, with not-null, uniqueness and relationship tests so issues surface in CI before client dashboards.',
+  'Built an Airflow pipeline that embeds SharePoint documents with Azure OpenAI into Databricks Vector Search, powering an internal RAG assistant for the team.',
+  'Added a nightly incremental job that re-embeds only changed documents, plus an evaluation harness of about 40 fixed question-and-answer pairs to catch retrieval regressions.',
+  'Wrote Terraform modules for Databricks workspaces, storage accounts and key vaults that cut provisioning time by 30% and became the data team’s standard reference.',
+  'Report platform status, delivery risks and next steps in weekly client steering meetings, progressing from preparing senior-leadership material to briefing client data leads directly.']}
+];
+const SKILLS=[
+ ['Languages',['Python','SQL','Scala','HiveQL']],
+ ['Streaming & processing',['Kafka','Amazon MSK','Spark / PySpark','Debezium CDC','AWS Glue']],
+ ['Orchestration & modelling',['Airflow','dbt','Data modelling','Data architecture']],
+ ['Warehouses & databases',['Snowflake','Databricks','Oracle','Aurora MySQL','Redis','Hive']],
+ ['Cloud & infrastructure',['AWS','S3','RDS','Azure','Terraform','Git','CI/CD']],
+ ['Quality, observability & AI',['Great Expectations','dbt tests','Prometheus','Grafana','Azure OpenAI','Vector Search']]
+];
+const $=id=>document.getElementById(id);
+const order=[3,2,1,0];
+$('stns').innerHTML=JOBS.map((j,i)=>`<button class="stn" id="stn-${i}" data-i="${i}" aria-pressed="false"><b>${j.co}</b><span>${j.role}<br>${j.when}</span></button>`).join('');
+$('jobs').innerHTML=order.map(i=>{const j=JOBS[i];return `<article class="job" id="job-${i}"><div><h3>${j.full||j.co}</h3><p class="meta"><strong>${j.role}</strong>${j.when}</p><button class="btn" data-show="${i}">Show on pipeline</button></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`}).join('');
+$('cards').innerHTML=SKILLS.map(([h,l])=>`<div class="card"><h3>${h}</h3><div class="chips">${l.map(s=>`<span class="chip">${s}</span>`).join('')}</div></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sel=3,onSelect=()=>{};
+function select(i){sel=i;document.querySelectorAll('.stn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));document.querySelectorAll('.job').forEach(a=>a.classList.toggle('on',a.id==='job-'+i));onSelect(i)}
+$('stns').addEventListener('click',e=>{const b=e.target.closest('.stn');if(b)select(+b.dataset.i)});
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;select(+b.dataset.show);$('stage').scrollIntoView({block:'center'})});
+
+if(!reduce){document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(8px)`});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''});
+})}
+
+const stage=$('stage'),cv=$('cv');
+function fail(msg){cv.remove();const d=document.createElement('div');d.className='fallback';d.textContent=msg;stage.appendChild(d)}
+let renderer=null;
+if(typeof THREE==='undefined')fail('The 3D pipeline could not load here. Everything else on the page works without it.');
+else{try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(err){fail('Your browser has 3D graphics turned off, so the pipeline is hidden. Everything else on the page works without it.')}}
+
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,100);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x555555,.85));
+ const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(5,9,6);scene.add(sun);
+ const col=id=>new THREE.Color(getComputedStyle($(id)).color);
+ const RED=new THREE.Color('#ff4a1c');
+ const inkMat=new THREE.MeshStandardMaterial({roughness:.5,metalness:.08});
+ const redMat=new THREE.MeshStandardMaterial({color:RED,roughness:.45,metalness:.05});
+ const pipeMat=new THREE.MeshStandardMaterial({roughness:.6,transparent:true,opacity:.55});
+ const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.09,depthWrite:false});
+ const grid=new THREE.GridHelper(26,26);grid.material.transparent=true;grid.material.opacity=.5;grid.position.y=-.01;scene.add(grid);
+
+ const P=[[-7.6,1.6],[-4.5,-.3],[-1.5,1.1],[1.5,-.7],[4.5,.7],[7.6,-1]].map(([x,z])=>new THREE.Vector3(x,.18,z));
+ const curve=new THREE.CatmullRomCurve3(P,false,'catmullrom',.4);
+ scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,240,.07,10,false),pipeMat));
+
+ const stations=[],picks=[];
+ JOBS.forEach((j,i)=>{
+  const g=new THREE.Group(),p=P[i+1];g.position.set(p.x,0,p.z);
+  const n=Math.max(2,Math.round(j.months/4));
+  for(let k=0;k<n;k++){
+   const m=j.shape==='book'?new THREE.Mesh(new THREE.BoxGeometry(1.55,.26,1.15),inkMat):new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,.3,48),inkMat);
+   m.position.y=.15+k*.36;if(j.shape==='book')m.rotation.y=(k%2?.18:-.12);
+   m.userData.i=i;g.add(m);picks.push(m);
+  }
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(1.25,48),shadowMat);sh.rotation.x=-Math.PI/2;sh.position.y=.005;g.add(sh);
+  g.userData.top=n*.36+.1;scene.add(g);stations.push(g);
+ });
+ const src=new THREE.Group();src.position.set(P[0].x,0,P[0].z);
+ for(let k=0;k<5;k++){const c=new THREE.Mesh(new THREE.BoxGeometry(.32,.32,.32),inkMat);c.position.set(Math.cos(k*1.3)*.45,.16+(k%2)*.34,Math.sin(k*1.3)*.45);c.rotation.y=k;src.add(c)}
+ scene.add(src);
+ const dash=new THREE.Group();dash.position.set(P[5].x,0,P[5].z);
+ const board=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.15,.08),inkMat);board.position.y=.75;dash.add(board);
+ [.35,.6,.85].forEach((h,k)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.28,h,.06),redMat);b.position.set(-.45+k*.45,.3+h/2,.07);dash.add(b)});
+ dash.rotation.y=-.5;scene.add(dash);
+
+ const N=80,dot=new THREE.InstancedMesh(new THREE.SphereGeometry(.085,12,10),new THREE.MeshBasicMaterial({color:RED}),N);scene.add(dot);
+ const tmp=new THREE.Object3D();
+
+ const tags=JOBS.map(j=>{const d=document.createElement('div');d.className='tag';d.innerHTML=`${j.co}<small>${j.when}</small>`;stage.appendChild(d);return d});
+ const ends=[['raw events',src,.9],['decisions',dash,1.55]].map(([t,o,h])=>{const d=document.createElement('div');d.className='tag end';d.textContent=t;stage.appendChild(d);return {d,o,h}});
+
+ function recolor(){const ink=col('pInk');inkMat.color.copy(ink);pipeMat.color.copy(ink);grid.material.color.copy(col('pLine'))}
+ recolor();
+ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);
+
+ onSelect=i=>{stations.forEach((g,k)=>g.children.forEach(m=>{if(m.userData.i!==undefined)m.material=k===i?redMat:inkMat}));tags.forEach((t,k)=>t.classList.toggle('on',k===i))};
+
+ let W=1,H=1,th=0,ph=1.02,drag=null,moved=0,last=performance.now(),idle=0;
+ const target=new THREE.Vector3(),want=new THREE.Vector3(),v=new THREE.Vector3();
+ function size(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(stage);size();
+
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);th-=dx*.006;ph=Math.min(1.38,Math.max(.45,ph-dy*.004));drag={x:e.clientX,y:e.clientY};idle=0;return}
+  cv.style.cursor=hit(e)>=0?'pointer':'grab';
+ });
+ const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+ function hit(e){const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mp,camera);const h=ray.intersectObjects(picks)[0];return h?h.object.userData.i:-1}
+ cv.addEventListener('pointerup',e=>{if(drag&&moved<6){const i=hit(e);if(i>=0)select(i)}drag=null});
+ cv.addEventListener('pointercancel',()=>{drag=null});
+
+ let visible=true;const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting});io.observe(stage);
+ let t=0;
+ function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!visible)return;
+  if(!reduce){t+=dt;idle+=dt}
+  const sp=stations[sel].position;want.set(sp.x*.55,.7,sp.z*.4);target.lerp(want,reduce?1:.06);
+  const asp=W/H,rad=11.5+Math.max(0,1.75-asp)*7;
+  const sway=reduce||idle<3?0:Math.sin(t*.25)*.14;
+  camera.position.set(target.x+rad*Math.sin(ph)*Math.sin(th+sway),target.y+rad*Math.cos(ph),target.z+rad*Math.sin(ph)*Math.cos(th+sway));
+  camera.lookAt(target);
+  for(let i=0;i<N;i++){const u=(i/N+t*.035)%1;tmp.position.copy(curve.getPointAt(u));const s=.7+.5*Math.sin(u*40+i);tmp.scale.setScalar(s);tmp.updateMatrix();dot.setMatrixAt(i,tmp.matrix)}
+  dot.instanceMatrix.needsUpdate=true;
+  stations.forEach((g,i)=>{v.set(g.position.x,g.userData.top+.25,g.position.z).project(camera);tags[i].style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-100%)`});
+  ends.forEach(({d,o,h})=>{v.set(o.position.x,h,o.position.z).project(camera);d.style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-100%)`});
+  renderer.render(scene,camera);
+ }
+ requestAnimationFrame(frame);
+}
+select(3);
+}
+</script>
+</body>
+</html>
