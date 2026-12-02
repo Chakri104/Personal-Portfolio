@@ -223,7 +223,7 @@ if(renderer){
  const redMat=new THREE.MeshStandardMaterial({color:RED,roughness:.45,metalness:.05});
  const pipeMat=new THREE.MeshStandardMaterial({roughness:.6,transparent:true,opacity:.55});
  const shadowMat=new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.09,depthWrite:false});
- const grid=new THREE.GridHelper(26,26);grid.material.transparent=true;grid.material.opacity=.5;grid.position.y=-.01;scene.add(grid);
+ const grid=new THREE.GridHelper(26,26);grid.material.transparent=true;grid.material.opacity=.32;grid.position.y=-.01;scene.add(grid);
 
  const P=[[-7.6,1.6],[-4.5,-.3],[-1.5,1.1],[1.5,-.7],[4.5,.7],[7.6,-1]].map(([x,z])=>new THREE.Vector3(x,.18,z));
  const curve=new THREE.CatmullRomCurve3(P,false,'catmullrom',.4);
@@ -281,15 +281,15 @@ if(renderer){
  let t=0;
  function frame(now){
   requestAnimationFrame(frame);
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(!visible)return;
   if(!reduce){t+=dt;idle+=dt}
-  const sp=stations[sel].position;want.set(sp.x*.55,.7,sp.z*.4);target.lerp(want,reduce?1:.06);
+  const sp=stations[sel].position;want.set(sp.x*.25,.7,sp.z*.3);target.lerp(want,reduce?1:.06);
   const asp=W/H,rad=11.5+Math.max(0,1.75-asp)*7;
   const sway=reduce||idle<3?0:Math.sin(t*.25)*.14;
   camera.position.set(target.x+rad*Math.sin(ph)*Math.sin(th+sway),target.y+rad*Math.cos(ph),target.z+rad*Math.sin(ph)*Math.cos(th+sway));
   camera.lookAt(target);
-  for(let i=0;i<N;i++){const u=(i/N+t*.035)%1;tmp.position.copy(curve.getPointAt(u));const s=.7+.5*Math.sin(u*40+i);tmp.scale.setScalar(s);tmp.updateMatrix();dot.setMatrixAt(i,tmp.matrix)}
+  for(let i=0;i<N;i++){const u=((i/N+t*.035)%1+1)%1;tmp.position.copy(curve.getPointAt(u));const s=.7+.5*Math.sin(u*40+i);tmp.scale.setScalar(s);tmp.updateMatrix();dot.setMatrixAt(i,tmp.matrix)}
   dot.instanceMatrix.needsUpdate=true;
   stations.forEach((g,i)=>{v.set(g.position.x,g.userData.top+.25,g.position.z).project(camera);tags[i].style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-100%)`});
   ends.forEach(({d,o,h})=>{v.set(o.position.x,h,o.position.z).project(camera);d.style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-100%)`});
